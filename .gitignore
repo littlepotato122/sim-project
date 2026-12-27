@@ -1,0 +1,35 @@
+# CMake & C++ build outputs
+build/
+build-*/
+CMakeUserPresets.json
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.exe
+*.pdb
+
+# Frontend dependencies & build outputs
+web/node_modules/
+web/dist/
+web/.vite/
+*.tsbuildinfo
+*.local
+
+# Runtime SQLite databases & generated replay caches
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/replays/
+
+# Python / OS / IDE artifacts
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+.firebaserc
+cloudrun_bundle/

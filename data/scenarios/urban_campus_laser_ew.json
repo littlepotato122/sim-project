@@ -1,0 +1,92 @@
+{
+  "id": "urban_campus_laser_ew",
+  "name": "示例2：城市园区楼宇遮挡反无（激光+射频干扰）",
+  "scene_type": "urban",
+  "is_template": true,
+  "description": "城市中心广场固定反无阵地配置雷达、光电、10kW 高能激光与双频射频干扰站；来袭无人机沿高层建筑群缝隙穿行突防，实时验证 3D 建筑 BVH 对探测与激光光路的硬遮挡及软硬结合梯次拦截。",
+  "config": {
+    "name": "示例2：城市园区楼宇遮挡反无（激光+射频干扰）",
+    "map_id": "urban_campus",
+    "epoch_utc": "2026-06-15T10:30:00Z",
+    "max_duration_s": 38.0,
+    "protected_center_enu": [
+      0.0,
+      0.0,
+      50.0
+    ],
+    "environment": {
+      "wind_enu_mps": [
+        1.5,
+        1.0,
+        0.0
+      ],
+      "visibility_km": 8.0,
+      "ambient_temp_c": 26.0,
+      "is_daytime": true,
+      "clutter_scale": 1.0
+    },
+    "defenders": [
+      {
+        "name": "中心广场综合反无站",
+        "platform_model_id": "station_urban_fixed",
+        "mover_type": "static_platform",
+        "pos_enu": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "sensors": [
+          "radar_xband_mobile",
+          "eoir_hd_tracker"
+        ],
+        "weapons": [
+          "rf_jammer_24g58g",
+          "laser_hel_10kw"
+        ],
+        "decision_maker": "rule_based_roe",
+        "roe": {
+          "weapon_priority": [
+            "rf_jammer",
+            "laser_hel"
+          ],
+          "use_observed_bda": true,
+          "max_salvo_per_target": 2,
+          "reengage_cooldown_s": 2.0,
+          "bda_loss_confirm_s": 1.4,
+          "hold_fire": false,
+          "protected_radius_m": 160.0
+        }
+      }
+    ],
+    "targets": [
+      {
+        "name": "红方穿楼无人机-01",
+        "model_id": "uav_quad_small",
+        "speed_mps": 14.0,
+        "waypoints_agl": true,
+        "waypoints_enu": [
+          [
+            440.0,
+            45.0,
+            22.0
+          ],
+          [
+            230.0,
+            35.0,
+            18.0
+          ],
+          [
+            115.0,
+            -50.0,
+            24.0
+          ],
+          [
+            0.0,
+            0.0,
+            20.0
+          ]
+        ]
+      }
+    ]
+  }
+}

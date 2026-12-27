@@ -1,0 +1,23 @@
+{
+  "id": "mountain_valley",
+  "name": "山区峡谷公路微场景",
+  "origin_lla": {
+    "lat_deg": 31.205,
+    "lon_deg": 103.582,
+    "alt_m": 0.0
+  },
+  "base_alt_m": 800.0,
+  "dem": {
+    "origin_x": -1000.0,
+    "origin_y": -1000.0,
+    "cell_size_m": 20.0,
+    "nx": 101,
+    "ny": 101,
+    "heights_file": "mountain_valley_heights.f32",
+    "land_cover_file": "mountain_valley_landcover.u8",
+    "default_land_cover": "MOUNTAIN_FOREST"
+  },
+  "terrain_glb": "mountain_valley_terrain.glb",
+  "ortho_png": "mountain_valley_ortho.png",
+  "buildings": []
+}

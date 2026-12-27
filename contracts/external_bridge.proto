@@ -1,0 +1,102 @@
+syntax = "proto3";
+
+package cuas.bridge.v1;
+
+// Unified logical simulation timestamp anchored to scenario UTC epoch.
+message SimTimestamp {
+  int64 scenario_epoch_utc_ms = 1;
+  int64 sim_time_us = 2; // Exact integer microseconds since scenario start
+}
+
+// WGS84 ellipsoidal coordinate + attitude (Heading CW from North, Pitch +Up, Roll +RightDown).
+message GeoPose {
+  double lat_deg = 1;
+  double lon_deg = 2;
+  double alt_ellipsoidal_m = 3;
+  double vx_east_mps = 4;
+  double vy_north_mps = 5;
+  double vz_up_mps = 6;
+  double quat_w = 7; // BODY(FLU) -> ENU unit quaternion
+  double quat_x = 8;
+  double quat_y = 9;
+  double quat_z = 10;
+}
+
+enum DamageLevel {
+  DAMAGE_L0_NONE = 0;
+  DAMAGE_L1_DEGRADED = 1;
+  DAMAGE_L2_MISSION_KILL = 2;
+  DAMAGE_L3_CATASTROPHIC_KILL = 3;
+}
+
+enum ObservedBdaState {
+  BDA_ALIVE = 0;
+  BDA_POSSIBLY_NEUTRALIZED = 1;
+  BDA_CONFIRMED_NEUTRALIZED = 2;
+}
+
+message EntityStateMessage {
+  SimTimestamp timestamp = 1;
+  uint64 entity_id = 2;
+  string name = 3;
+  string role = 4;
+  string faction = 5;
+  string model_id = 6;
+  GeoPose pose = 7;
+  DamageLevel damage_level = 8;
+  string state_tag = 9;
+}
+
+message TrackReportMessage {
+  SimTimestamp timestamp = 1;
+  uint64 sensor_entity_id = 2;
+  uint64 track_id = 3;
+  string sensor_type = 4;
+  GeoPose estimated_pose = 5;
+  double pos_std_m = 6;
+  double ang_jitter_rad = 7;
+  double snr_db = 8;
+  double identification_prob = 9;
+  string background_medium = 10; // SKY, TERRAIN, BUILDING, WATER
+  ObservedBdaState observed_bda = 11;
+}
+
+message DamageEventMessage {
+  SimTimestamp timestamp = 1;
+  uint64 effector_entity_id = 2;
+  uint64 target_entity_id = 3;
+  string effect_type = 4;
+  string component_id = 5;
+  double miss_distance_m = 6;
+  double hit_prob = 7;
+  DamageLevel new_damage_level = 8;
+  string detail_json = 9;
+}
+
+message CommandInjectMessage {
+  SimTimestamp timestamp = 1;
+  string command_type = 2; // SPAWN_ENTITY, UPDATE_ENTITY, ASSIGN_ENGAGE, CEASE_FIRE, HOLD_FIRE
+  uint64 defender_entity_id = 3;
+  string effector_id = 4;
+  uint64 target_track_id = 5;
+  string payload_json = 6;
+}
+
+// Remote AI / RL Policy Decision Interface (matches sim_core::IDecisionMaker).
+message DecisionRequest {
+  SimTimestamp timestamp = 1;
+  uint64 defender_entity_id = 2;
+  repeated TrackReportMessage perceived_tracks = 3;
+  string effectors_status_json = 4;
+  string roe_policy_json = 5;
+}
+
+message EngagementOrderProto {
+  string effector_id = 1;
+  uint64 target_track_id = 2;
+  string action = 3; // ENGAGE, HOLD_FIRE, CEASE_FIRE, RE_ENGAGE
+}
+
+message DecisionResponse {
+  repeated EngagementOrderProto orders = 1;
+}

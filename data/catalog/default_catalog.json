@@ -1,0 +1,241 @@
+[
+  {
+    "id": "uav_quad_small",
+    "category": "uav",
+    "model_type": "uav_multirotor",
+    "name": "小型四旋翼无人机",
+    "is_builtin": true,
+    "glb_asset": "uav_quadrotor.glb",
+    "mesh_axis_fix": {
+      "heading_offset_deg": 0,
+      "pitch_offset_deg": 0,
+      "roll_offset_deg": 0,
+      "scale": 4.0,
+      "min_pixel_size": 52
+    },
+    "params": {
+      "speed_mps": 16.0,
+      "max_accel_mps2": 6.0,
+      "rcs_m2": 0.025,
+      "visual_size_m": 0.55,
+      "thermal_contrast_k": 14.0,
+      "hardness_scale": 1.0,
+      "battery_burn_j_cm2": 320.0,
+      "fc_burn_j_cm2": 260.0,
+      "prop_burn_j_cm2": 210.0,
+      "rf_loss_dwell_s": 1.4
+    }
+  },
+  {
+    "id": "uav_quad_heavy",
+    "category": "uav",
+    "model_type": "uav_multirotor",
+    "name": "重载多旋翼侦察机",
+    "is_builtin": true,
+    "glb_asset": "uav_quadrotor.glb",
+    "mesh_axis_fix": {
+      "heading_offset_deg": 0,
+      "pitch_offset_deg": 0,
+      "roll_offset_deg": 0,
+      "scale": 6.0,
+      "min_pixel_size": 56
+    },
+    "params": {
+      "speed_mps": 22.0,
+      "max_accel_mps2": 5.5,
+      "rcs_m2": 0.065,
+      "visual_size_m": 1.15,
+      "thermal_contrast_k": 18.0,
+      "hardness_scale": 1.45,
+      "battery_burn_j_cm2": 480.0,
+      "fc_burn_j_cm2": 380.0,
+      "prop_burn_j_cm2": 300.0,
+      "rf_loss_dwell_s": 2.0
+    }
+  },
+  {
+    "id": "radar_xband_mobile",
+    "category": "sensor",
+    "model_type": "radar_eq",
+    "name": "X波段车载反无雷达",
+    "is_builtin": true,
+    "glb_asset": "",
+    "mesh_axis_fix": {
+      "heading_offset_deg": 0,
+      "pitch_offset_deg": 0,
+      "roll_offset_deg": 0,
+      "scale": 1.0,
+      "min_pixel_size": 48
+    },
+    "params": {
+      "tx_power_w": 85.0,
+      "freq_ghz": 9.5,
+      "antenna_gain_db": 28.0,
+      "bandwidth_hz": 5000000.0,
+      "noise_figure_db": 4.2,
+      "system_loss_db": 5.0,
+      "max_range_m": 3200.0,
+      "scan_interval_s": 0.15,
+      "pfa": 1e-06,
+      "doppler_notch_mps": 1.8,
+      "mti_improvement_db": 30.0,
+      "m_confirm": 3,
+      "bda_loss_confirm_s": 1.4
+    }
+  },
+  {
+    "id": "eoir_hd_tracker",
+    "category": "sensor",
+    "model_type": "eoir_tracker",
+    "name": "高清红外/光电跟瞄仪",
+    "is_builtin": true,
+    "glb_asset": "",
+    "mesh_axis_fix": {
+      "heading_offset_deg": 0,
+      "pitch_offset_deg": 0,
+      "roll_offset_deg": 0,
+      "scale": 1.0,
+      "min_pixel_size": 48
+    },
+    "params": {
+      "max_range_m": 2500.0,
+      "focal_length_m": 0.16,
+      "pixel_pitch_m": 1.2e-05,
+      "thermal_ir": true,
+      "base_jitter_mrad": 0.12,
+      "mountain_jitter_mult": 4.5,
+      "lock_scr_threshold": 1.8,
+      "scan_interval_s": 0.05,
+      "track_lock_confirm_s": 0.4
+    }
+  },
+  {
+    "id": "missile_cuas_micro",
+    "category": "weapon",
+    "model_type": "micro_missile",
+    "name": "反无微型拦截导弹",
+    "is_builtin": true,
+    "glb_asset": "micro_missile.glb",
+    "mesh_axis_fix": {
+      "heading_offset_deg": 0,
+      "pitch_offset_deg": 0,
+      "roll_offset_deg": 0,
+      "scale": 2.4,
+      "min_pixel_size": 44
+    },
+    "params": {
+      "ammo": 4,
+      "min_range_m": 120.0,
+      "max_range_m": 2400.0,
+      "launch_delay_s": 0.35,
+      "reengage_cooldown_s": 2.4,
+      "launch_speed_mps": 55.0,
+      "boost_thrust_n": 460.0,
+      "boost_time_s": 1.2,
+      "sustain_thrust_n": 95.0,
+      "sustain_time_s": 3.5,
+      "mass_initial_kg": 2.8,
+      "mass_burnout_kg": 1.7,
+      "drag_k": 0.00075,
+      "max_speed_mps": 420.0,
+      "max_lateral_g": 26.0,
+      "pn_gain": 4.0,
+      "seeker_fov_half_deg": 48.0,
+      "fuze_radius_m": 4.8,
+      "lethal_radius_m": 6.5,
+      "fragment_count": 220,
+      "priority": 2
+    }
+  },
+  {
+    "id": "laser_hel_10kw",
+    "category": "weapon",
+    "model_type": "laser_hel",
+    "name": "10kW 高能激光反无系统",
+    "is_builtin": true,
+    "glb_asset": "",
+    "mesh_axis_fix": {
+      "heading_offset_deg": 0,
+      "pitch_offset_deg": 0,
+      "roll_offset_deg": 0,
+      "scale": 1.0,
+      "min_pixel_size": 48
+    },
+    "params": {
+      "power_w": 10000.0,
+      "wavelength_m": 1.064e-06,
+      "aperture_d_m": 0.14,
+      "beam_quality_m2": 1.35,
+      "min_range_m": 30.0,
+      "max_range_m": 1600.0,
+      "base_jitter_mrad": 0.09,
+      "priority": 1
+    }
+  },
+  {
+    "id": "rf_jammer_24g58g",
+    "category": "weapon",
+    "model_type": "rf_jammer",
+    "name": "双频射频压制干扰站",
+    "is_builtin": true,
+    "glb_asset": "",
+    "mesh_axis_fix": {
+      "heading_offset_deg": 0,
+      "pitch_offset_deg": 0,
+      "roll_offset_deg": 0,
+      "scale": 1.0,
+      "min_pixel_size": 48
+    },
+    "params": {
+      "eirp_dbm": 54.0,
+      "freq_ghz": 2.45,
+      "ctrl_link_eirp_dbm": 27.0,
+      "ctrl_link_range_m": 1500.0,
+      "building_diffraction_loss_db": 18.0,
+      "js_threshold_db": 8.0,
+      "min_range_m": 10.0,
+      "max_range_m": 2000.0,
+      "soft_kill_mode": "HOVER_LOST_LINK",
+      "priority": 0
+    }
+  },
+  {
+    "id": "truck_convoy_defender",
+    "category": "platform",
+    "model_type": "ground_route",
+    "name": "伴随反无防空车",
+    "is_builtin": true,
+    "glb_asset": "radar_truck.glb",
+    "mesh_axis_fix": {
+      "heading_offset_deg": 0,
+      "pitch_offset_deg": 0,
+      "roll_offset_deg": 0,
+      "scale": 2.4,
+      "min_pixel_size": 60
+    },
+    "params": {
+      "speed_mps": 12.0,
+      "mount_height_m": 3.5,
+      "loop": true
+    }
+  },
+  {
+    "id": "station_urban_fixed",
+    "category": "platform",
+    "model_type": "static_platform",
+    "name": "城市要地固定反无阵地",
+    "is_builtin": true,
+    "glb_asset": "defense_station.glb",
+    "mesh_axis_fix": {
+      "heading_offset_deg": 0,
+      "pitch_offset_deg": 0,
+      "roll_offset_deg": 0,
+      "scale": 2.8,
+      "min_pixel_size": 62
+    },
+    "params": {
+      "mount_height_m": 2.0,
+      "heading_deg": 0.0
+    }
+  }
+]

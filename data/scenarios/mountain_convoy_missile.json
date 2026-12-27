@@ -1,0 +1,168 @@
+{
+  "id": "mountain_convoy_missile",
+  "name": "示例1：山区公路车队伴随拦截（微型导弹）",
+  "scene_type": "mountain",
+  "is_template": true,
+  "description": "伴随防空车沿高山峡谷公路行进，雷达/光电联动跟踪沿山坡低空突防的四旋翼无人机（触发动平台多普勒合成与光电山区背景杂波退化），并由微型拦截导弹以 RK4+PN 制导实施近炸破片拦截。",
+  "config": {
+    "name": "示例1：山区公路车队伴随拦截（微型导弹）",
+    "map_id": "mountain_valley",
+    "epoch_utc": "2026-06-15T06:00:00Z",
+    "max_duration_s": 35.0,
+    "protected_center_enu": [
+      0.0,
+      0.0,
+      800.0
+    ],
+    "environment": {
+      "wind_enu_mps": [
+        2.5,
+        -1.5,
+        0.0
+      ],
+      "visibility_km": 10.0,
+      "ambient_temp_c": 18.0,
+      "is_daytime": true,
+      "clutter_scale": 1.0
+    },
+    "defenders": [
+      {
+        "name": "1号伴随防空车",
+        "platform_model_id": "truck_convoy_defender",
+        "mover_type": "ground_route",
+        "waypoints_enu": [
+          [
+            -74.93,
+            -450
+          ],
+          [
+            -87.37,
+            -400
+          ],
+          [
+            -97.96,
+            -350
+          ],
+          [
+            -104.35,
+            -300
+          ],
+          [
+            -104.49,
+            -250
+          ],
+          [
+            -97.07,
+            -200
+          ],
+          [
+            -81.71,
+            -150
+          ],
+          [
+            -59.12,
+            -100
+          ],
+          [
+            -31.04,
+            -50
+          ],
+          [
+            0.0,
+            0
+          ],
+          [
+            31.04,
+            50
+          ],
+          [
+            59.12,
+            100
+          ],
+          [
+            81.71,
+            150
+          ],
+          [
+            97.07,
+            200
+          ],
+          [
+            104.49,
+            250
+          ],
+          [
+            104.35,
+            300
+          ],
+          [
+            97.96,
+            350
+          ],
+          [
+            87.37,
+            400
+          ],
+          [
+            74.93,
+            450
+          ],
+          [
+            62.9,
+            500
+          ]
+        ],
+        "speed_mps": 12.0,
+        "sensors": [
+          "radar_xband_mobile",
+          "eoir_hd_tracker"
+        ],
+        "weapons": [
+          "missile_cuas_micro"
+        ],
+        "decision_maker": "rule_based_roe",
+        "roe": {
+          "weapon_priority": [
+            "micro_missile"
+          ],
+          "use_observed_bda": true,
+          "max_salvo_per_target": 2,
+          "reengage_cooldown_s": 2.4,
+          "bda_loss_confirm_s": 1.4,
+          "hold_fire": false,
+          "protected_radius_m": 250.0
+        }
+      }
+    ],
+    "targets": [
+      {
+        "name": "红方突防四旋翼-01",
+        "model_id": "uav_quad_small",
+        "speed_mps": 18.0,
+        "waypoints_agl": true,
+        "waypoints_enu": [
+          [
+            650.0,
+            420.0,
+            55.0
+          ],
+          [
+            320.0,
+            180.0,
+            42.0
+          ],
+          [
+            35.0,
+            0.0,
+            28.0
+          ],
+          [
+            -40.0,
+            -350.0,
+            35.0
+          ]
+        ]
+      }
+    ]
+  }
+}
